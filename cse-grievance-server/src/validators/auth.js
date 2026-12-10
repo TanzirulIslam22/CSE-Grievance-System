@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-// Updated: 2026-09-08 - accept @student.ruet.ac.bd and @cse.ruet.ac.bd
-const RUET_EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@(student\.)?(cse\.)?ruet\.ac\.bd$/;
+// Accept @student.ruet.ac.bd, @cse.ruet.ac.bd, or @ruet.ac.bd (disallow @student.cse.ruet.ac.bd)
+const RUET_EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@(student\.|cse\.)?ruet\.ac\.bd$/;
 
 const captchaFields = {
   captchaToken: z.string().optional(),

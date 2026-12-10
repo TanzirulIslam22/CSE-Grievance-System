@@ -8,11 +8,9 @@ export function Footer() {
         <div className="flex items-center gap-1.5">
           <ShieldCheck className="h-3.5 w-3.5 text-primary-600" />
           <span>
-            Developed by <span className="font-medium text-surface-700">Tanzirul Islam</span> — Dept. of CSE, RUET •{" "}
-            ID: 2203054 •{" "}
-            <a href="mailto:tanzirul.islam56@gmail.com" className="text-primary-600 hover:text-primary-700">
-              tanzirul.islam56@gmail.com
-            </a>
+            Developed by{" "}
+            <span className="font-medium text-surface-700">Tanzirul Islam</span> (2203054) &{" "}
+            <span className="font-medium text-surface-700">Md. Abdullah Ash Shafi</span> (2203060) — Dept. of CSE, RUET
           </span>
         </div>
         <div className="flex items-center gap-3">

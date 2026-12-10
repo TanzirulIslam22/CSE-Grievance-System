@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
-import { Shield, Lock, MessageSquare, TrendingUp, FileText, Zap, Github, ExternalLink } from "lucide-react";
+import { Shield, Lock, MessageSquare, TrendingUp, FileText, Zap, Github, ArrowRight } from "lucide-react";
 import { Footer } from "../components/Footer.jsx";
-
-export const LIVE_URL = "https://cse-grievance-production.up.railway.app";
 
 const FEATURES = [
   {
@@ -88,14 +86,12 @@ export function AboutPage() {
               paper-based complaint handling with a secure, transparent and auditable digital process.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={LIVE_URL}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to="/login"
                 className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-700"
               >
-                <ExternalLink className="h-4 w-4" /> Open live app
-              </a>
+                Sign in to app <ArrowRight className="h-4 w-4" />
+              </Link>
               <a
                 href="https://github.com/TanzirulIslam22/CSE-Grievance-System"
                 target="_blank"
@@ -146,7 +142,6 @@ export function AboutPage() {
               </p>
               <ul className="list-disc list-inside space-y-1 text-xs">
                 <li>Student: <code>2203054@student.ruet.ac.bd</code></li>
-                <li>Student: <code>2203060@student.cse.ruet.ac.bd</code></li>
                 <li>Teacher: <code>xyz@cse.ruet.ac.bd</code></li>
                 <li>HoD: <code>hod@cse.ruet.ac.bd</code></li>
                 <li>Admin: <code>admin@cse.ruet.ac.bd</code></li>

@@ -5,7 +5,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { getCases, getMyCases } from "../api/cases.js";
 import { downloadCsv } from "../api/csv.js";
 import { STATUS_LABELS, PRIORITY_LABELS, CATEGORY_LABELS, PRIVACY_LABELS, PRIVACY_BADGE_CLASSES } from "../types/index.js";
-import { Search, FileText, Filter, Download, AlertTriangle } from "lucide-react";
+import { Search, FileText, Filter, Download, AlertTriangle, Lock } from "lucide-react";
 
 export function CaseListPage() {
   const { user } = useAuth();

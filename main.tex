@@ -1,0 +1,678 @@
+% !TEX program = pdflatex
+% CSE 3200 Project Report - RUET Dept. of CSE
+
+\documentclass[12pt,a4paper]{report}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% Chapter heading style
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{12pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+% Page headers/footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\textit{CSE 3200: Software Development Project II}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ============================================================================
+% TITLE PAGE
+% ============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.3cm}
+    {\small\textit{Heaven's Light Is Our Guide}}\\[0.3cm]
+    {\Large\textbf{Rajshahi University of Engineering \& Technology}}\\[0.2cm]
+    {\large\textbf{Department of Computer Science \& Engineering}}\\[0.8cm]
+
+    \includegraphics[width=3.2cm]{ruetLogo.png}\\[0.9cm]
+
+    {\large A report on}\\[0.25cm]
+    {\LARGE\textbf{``CSE Grievance System: A Departmental Complaint-Resolution Platform''}}\\[0.8cm]
+
+    {\large
+        \textbf{Course Code:} CSE 3200\\
+        \textbf{Course Title:} Software Development Project II
+    }\\[1.0cm]
+
+    \begin{minipage}[t]{0.48\textwidth}
+        \raggedright
+        \textbf{\underline{Authors}}\\[0.3cm]
+        \textbf{Tanzirul Islam}\\
+        Roll: 2203054\\
+        Section: A\\[0.4cm]
+        \textbf{Md. Abdullah Ash Shafi}\\
+        Roll: 2203060\\
+        Section: A
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.46\textwidth}
+        \raggedright
+        \textbf{\underline{Supervisor}}\\[0.3cm]
+        \textbf{Dr. Md. Shahid Uz Zaman}\\
+        Professor\\
+        Dept. of CSE, RUET
+    \end{minipage}
+
+    \vfill
+    {\large \textbf{Date:} 12 December 2026}
+\end{titlepage}
+
+% ============================================================================
+% CERTIFICATION PAGE
+% ============================================================================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    {\small\textit{Heaven's Light Is Our Guide}}\\[0.2cm]
+    {\Large\textbf{Rajshahi University of Engineering \& Technology}}\\
+    {\large\textbf{Department of Computer Science \& Engineering}}\\[0.8cm]
+    {\Large\textbf{\underline{Certification}}}
+\end{center}
+
+\vspace{0.8cm}
+\noindent
+This is to certify that the project titled \textbf{``CSE Grievance System: A Departmental Complaint-Resolution Platform''} was submitted by \textbf{Tanzirul Islam} (Roll No.: 2203054) and \textbf{Md. Abdullah Ash Shafi} (Roll No.: 2203060). It fulfills the requirements of the course \textbf{CSE 3200 (Software Development Project II)} and has been examined and approved by the undersigned.
+
+\vspace{0.5cm}
+\noindent
+The project was carried out under my supervision. I recommend it for submission and evaluation.
+
+\vspace{1.8cm}
+\noindent
+\textbf{Supervisor:}\\[0.6cm]
+\begin{tabular}{@{}ll}
+    Name:        & Dr. Md. Shahid Uz Zaman \\
+    Designation: & Professor \\
+    Department:  & Computer Science \& Engineering \\
+    Institution: & Rajshahi University of Engineering \& Technology (RUET) \\
+    Date:        & \rule{6cm}{0.4pt} \\[0.8cm]
+    Signature:   & \rule{6cm}{0.4pt} \\
+\end{tabular}
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\newpage
+\pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Students and staff in a university department often face problems with complaints. Paper forms, random e-mails, and fear of being identified make the process slow and unclear. There is no proper way to track a complaint, and the department head has no clear picture of how fast issues are solved. The \textbf{CSE Grievance System} was built to fix this. It is a full-stack web application for the Department of CSE, RUET.
+
+The system uses React 18 for the frontend and a Node.js + Express REST API for the backend. Data is stored in MongoDB Atlas, and Socket.IO is used for live updates. Users log in with their institutional e-mail. They can submit a complaint with a category, priority, description, and file attachments. The system offers three privacy levels: \textit{identified}, \textit{protected}, and \textit{confidential}. In confidential mode, the submitter's identity stays hidden even from the Head of Department, unless an audited reveal action is used. Each case follows a fixed status flow (\textit{open} $\rightarrow$ \textit{acknowledged} $\rightarrow$ \textit{in-progress} $\rightarrow$ \textit{resolved} $\rightarrow$ \textit{closed}, with reopen support). All sensitive actions are written into an audit log. Other features include a smart assistant for category suggestion and duplicate detection, manual and automatic escalation of old cases, SLA analytics, CSV exports, and weekly e-mail reports. The system is deployed as a single container on Railway with MongoDB Atlas. It is a low-cost and practical solution for a university department.
+
+% ============================================================================
+% TOC
+% ============================================================================
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+
+% ============================================================================
+% CHAPTER 1
+% ============================================================================
+\chapter{Introduction}
+
+\section*{Problem Statement}
+\addcontentsline{toc}{section}{Problem Statement}
+Most departments handle grievances through paper boxes, office visits, or e-mails. This old way has four main problems:
+\begin{itemize}
+    \item \textbf{No privacy:} Many people do not report issues because they fear being identified.
+    \item \textbf{No status update:} After submitting, a person has no idea if anyone has read or acted on the complaint.
+    \item \textbf{No accountability:} Staff actions are rarely recorded, so it is hard to know who did what and when.
+    \item \textbf{No data:} The department head cannot see average response times or which problems come up again and again.
+\end{itemize}
+
+\section*{Motivation}
+\addcontentsline{toc}{section}{Motivation}
+A CSE department deals with many kinds of issues every day. Lab equipment may break. Class schedules may clash. Students may have grading complaints. A safe digital channel helps people report problems early, before they become bigger. At the same time, a dashboard with SLA numbers helps the Head of Department (HoD) and admins see how the department is doing.
+
+\section*{Objectives}
+\addcontentsline{toc}{section}{Objectives}
+The main goals of this project are:
+\begin{enumerate}
+    \item To build a secure web portal, gated by institutional e-mail, where people can submit and track grievances.
+    \item To protect the submitter's identity using three privacy modes (\textit{identified}, \textit{protected}, \textit{confidential}) and role-based access control (RBAC).
+    \item To run each case through a clear lifecycle with two-way messaging, file attachments, and real-time notifications.
+    \item To keep full accountability by logging all sensitive actions in an exportable audit trail.
+    \item To give the department head useful analytics, SLA numbers, and weekly summary reports.
+\end{enumerate}
+
+\section*{Contribution Summary}
+\addcontentsline{toc}{section}{Contribution Summary}
+This project delivers a complete, deployed grievance platform with:
+\begin{itemize}
+    \item A layered Express + MongoDB backend with data-driven RBAC, Zod validation, JWT access and refresh tokens, rate limiting, and math CAPTCHA.
+    \item Three levels of identity protection, plus an audited identity-reveal action for confidential cases.
+    \item A simple smart assistant that suggests a category and warns about duplicate cases before submission.
+    \item Background jobs that auto-escalate stale cases and send weekly reports, plus live Socket.IO updates in the React frontend.
+\end{itemize}
+
+\section*{Report Structure}
+\addcontentsline{toc}{section}{Report Structure}
+The rest of this report is organized as follows. Chapter~2 covers background and related work. Chapter~3 lists requirements and the team workflow. Chapter~4 talks about project management and cost. Chapter~5 describes the system design and architecture. Chapter~6 explains the implementation. Chapter~7 shows testing and results. Chapters~8, 9, and 10 cover discussion, learning outcomes, and conclusion.
+
+% ============================================================================
+% CHAPTER 2
+% ============================================================================
+\chapter{Background \& Literature Review}
+
+\section{Theoretical Foundation}
+Grievance systems borrow ideas from three areas. First, \textbf{IT Service Management (ITSM)} uses a ticketing flow where every request goes through a fixed set of states, and SLA timers measure response and resolution time. Second, \textbf{Role-Based Access Control (RBAC)} binds permissions to roles, not users, so each person only gets what their role needs. Third, \textbf{privacy-by-design} and audit logging make sure sensitive data is protected and every sensitive action leaves a trace.
+
+\section{Related Work Review}
+In practice, departments usually choose one of three ways to collect complaints:
+\begin{enumerate}
+    \item \textbf{Paper forms and drop-boxes:} Simple but slow. Someone has to collect and sort papers manually.
+    \item \textbf{Google Forms:} Easy to set up, but only one-way. There is no tracking, no messaging, and no RBAC.
+    \item \textbf{Generic helpdesk tools (Jira, Freshdesk, osTicket):} Very powerful, but built for commercial support. They do not offer academic-specific privacy tiers like hiding a student's identity from the HoD.
+\end{enumerate}
+
+\section{Comparative Analysis}
+Table~\ref{tab:comparative} compares the existing options with the proposed system.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison of Existing Approaches vs. Proposed System}
+    \label{tab:comparative}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l c c c c@{}}
+        \toprule
+        \textbf{Criterion} & \textbf{Paper Box} & \textbf{Google Forms} & \textbf{Helpdesk} & \textbf{Proposed} \\
+        \midrule
+        Real-time tracking        & No      & No      & Yes     & Yes \\
+        Two-way masked messaging  & No      & No      & Partial & Yes \\
+        Confidential + reveal     & No      & No      & No      & Yes \\
+        Institutional e-mail gate & No      & Optional & Manual & Yes \\
+        Auto-escalation           & No      & No      & Paid    & Yes \\
+        Zero licensing cost       & Yes     & Yes     & Limited & Yes \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Gap Analysis}
+Lightweight tools (paper and web forms) cannot track status, support two-way chat, or measure SLA. Big helpdesk suites are expensive and not built for academic privacy needs. This project fills that gap with a free, tailored platform built for a university CSE department.
+
+% ============================================================================
+% CHAPTER 3
+% ============================================================================
+\chapter{Requirements \& Team Workflow}
+
+\section{Functional Requirements}
+\begin{itemize}
+    \item \textbf{FR1 — Auth:} Users register with an institutional e-mail (\texttt{ruet.ac.bd}), log in with JWT tokens, pass math CAPTCHA when enabled, and can reset their password through an e-mail link.
+    \item \textbf{FR2 — Submission:} Logged-in users can submit a complaint with a title, category, priority, description, privacy tier, and optional files (up to 10~MB).
+    \item \textbf{FR3 — Smart Assistant:} Before submission, the system reads the draft text and suggests a category. It also warns about possible duplicates.
+    \item \textbf{FR4 — Lifecycle:} Staff (HoD/Admin) can move a case through allowed states, reply to messages, and talk to the submitter without breaking the chosen privacy mask.
+    \item \textbf{FR5 — Escalation:} Old cases are escalated automatically by a background job. Staff can also escalate a case manually with a reason.
+    \item \textbf{FR6 — Admin:} HoD/Admin can view SLA analytics, export cases and audit logs to CSV, send or receive weekly reports, manage user roles, and change system settings.
+\end{itemize}
+
+\section{Non-functional Requirements}
+\begin{itemize}
+    \item \textbf{Security:} Passwords hashed with \texttt{bcryptjs}. All inputs checked with Zod. HTTP headers hardened with Helmet. Rate limiting on auth and submission routes.
+    \item \textbf{Usability:} Responsive UI built with Tailwind CSS. Works on both desktop and mobile. Live updates via Socket.IO.
+    \item \textbf{Reliability:} Background jobs reschedule themselves safely. One central Express error handler prevents server crashes.
+    \item \textbf{Maintainability:} Clean layers in the backend: routes $\rightarrow$ validators $\rightarrow$ controllers $\rightarrow$ services $\rightarrow$ models.
+\end{itemize}
+
+\section{System Constraints}
+\begin{itemize}
+    \item \textbf{Hosting:} Deployed on Railway, where local disk storage is temporary. This is fine for a demo, but real production should use object storage.
+    \item \textbf{Database:} MongoDB Atlas Free Tier (M0, 512~MB). Large binary files should not be stored inside the database.
+    \item \textbf{E-mail:} Without SMTP credentials in \texttt{.env}, Nodemailer only prints e-mails to the server console.
+\end{itemize}
+
+\section{Technology Stack}
+\begin{table}[H]
+    \centering
+    \caption{Technology Stack and Why We Chose It}
+    \label{tab:techstack}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l X@{}}
+        \toprule
+        \textbf{Layer} & \textbf{Technology} & \textbf{Reason} \\
+        \midrule
+        Frontend   & React 18, Vite, Tailwind & Fast builds, reusable components, responsive styling. \\
+        State      & TanStack Query           & Caches server data and refreshes it on Socket.IO events. \\
+        Backend    & Node.js, Express 4       & Lightweight and mature REST framework. \\
+        Database   & MongoDB Atlas, Mongoose  & Free-tier cloud DB, flexible schema, aggregation for SLA. \\
+        Real-time  & Socket.IO                & Room-based events (\texttt{user:<id>}, \texttt{role:<name>}) match RBAC. \\
+        Validation & Zod                      & Strict, declarative request validation. \\
+        Auth       & JWT + bcryptjs           & Stateless tokens with refresh rotation. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Team Structure}
+\textit{[TODO: Fill in the exact task distribution before final submission.]}
+
+\begin{table}[H]
+    \centering
+    \caption{Team Members and Responsibilities}
+    \label{tab:team}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+        \toprule
+        \textbf{Name} & \textbf{Roll} & \textbf{Sec.} & \textbf{Responsibilities} \\
+        \midrule
+        Tanzirul Islam         & 2203054 & A & \textit{[TODO: Backend API, RBAC, Deployment]} \\
+        Md. Abdullah Ash Shafi & 2203060 & A & \textit{[TODO: Frontend UI, Testing, Docs]} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Collaboration Workflow}
+\textit{[TODO: Describe your Trello/Jira/GitHub workflow and replace the placeholder below with your board screenshot.]}
+
+\begin{figure}[H]
+    \centering
+    % Add your collaboration board screenshot here. If you don't have one, you can delete this figure.
+    \fbox{\begin{minipage}[c][5cm][c]{0.85\textwidth}
+        \centering
+        \textcolor{gray}{\textbf{[Insert Trello/Jira Board Screenshot Here]}}
+    \end{minipage}}
+    \caption{Trello / Jira / GitHub Collaboration Board}
+    \label{fig:collab_board}
+\end{figure}
+
+% ============================================================================
+% CHAPTER 4
+% ============================================================================
+\chapter{Project Management \& Finance}
+
+\section{Work Breakdown Structure}
+We split the work into seven phases:
+\begin{enumerate}
+    \item \textbf{Phase 1 — Core MVP:} Setup, models, JWT auth, RBAC, cases, privacy tiers, and messaging.
+    \item \textbf{Phase 2 — Evidence, Admin, Audit:} File uploads, role management, and audit log viewer.
+    \item \textbf{Phase 3 — Security \& Real-time:} Confidential reveal, CAPTCHA, settings, analytics, Socket.IO.
+    \item \textbf{Phase 4 — Self-Service:} Password reset, smart assistant, CSV exports.
+    \item \textbf{Phase 5 — Escalation:} Manual and auto escalation, case timeline.
+    \item \textbf{Phase 6 — Reporting:} E-mail preferences, SLA metrics, weekly report job.
+    \item \textbf{Phase 7 — Deployment:} Dockerfile, Railway, MongoDB Atlas.
+\end{enumerate}
+
+\section{Project Schedule}
+Table~\ref{tab:gantt} shows the milestones of each phase.
+
+\begin{table}[H]
+    \centering
+    \caption{Project Milestone Schedule}
+    \label{tab:gantt}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l X@{}}
+        \toprule
+        \textbf{Phase} & \textbf{Milestone} & \textbf{Key Deliverables} \\
+        \midrule
+        1--2 & MVP + Admin     & Auth, RBAC, cases, privacy tiers, uploads, audit logs. \\
+        3    & Security + Live & Confidential reveal, CAPTCHA, settings, analytics, Socket.IO. \\
+        4    & Self-service    & Password reset, smart assistant, CSV export. \\
+        5    & Escalation      & Escalation flow, background job, timeline. \\
+        6    & SLA + Report    & Preferences, SLA numbers, weekly report. \\
+        7    & Deployment      & Dockerfile, Railway, MongoDB Atlas. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Budget \& Cost Analysis}
+We kept the cost at zero for a departmental demo:
+\begin{itemize}
+    \item \textbf{Database:} MongoDB Atlas Free Tier (M0, 512~MB) — \textbf{\$0/month}.
+    \item \textbf{Libraries:} React, Node.js, Express, MongoDB, Tailwind, Socket.IO — all open-source, \textbf{\$0}.
+    \item \textbf{Hosting:} Railway free/starter tier, or the RUET server via the provided \texttt{Dockerfile} — \textbf{\$0}.
+    \item \textbf{Total:} \textbf{\$0} (excluding personal laptops and internet).
+\end{itemize}
+
+\section{Risk Analysis}
+\begin{table}[H]
+    \centering
+    \caption{Risks and Mitigation}
+    \label{tab:risks}
+    \small
+    \begin{tabularx}{\textwidth}{@{}X l X@{}}
+        \toprule
+        \textbf{Risk} & \textbf{Impact} & \textbf{Mitigation} \\
+        \midrule
+        Identity leak on confidential cases & High   & Strip submitter fields in the service layer. Require audited reveal. \\
+        Spam or brute-force                & Medium & Rate limiter and math CAPTCHA on auth and submission. \\
+        Files lost on PaaS restart          & Medium & Limit uploads to 10~MB. Design uploader for easy S3 swap. \\
+        Role escalation abuse               & High   & Server-side RBAC on every route. Never trust client roles. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Summary of Decisions}
+Three important decisions shaped the project: (1) a single-host setup where Express serves the built React app, which avoids CORS and cookie issues; (2) a heuristic smart assistant so there is no external AI cost; and (3) all business logic in service modules so jobs and REST controllers share the same code.
+
+% ============================================================================
+% CHAPTER 5
+% ============================================================================
+\chapter{System Design \& Architecture}
+
+\section{Methodology}
+The system is client--server. The React 18 single-page app talks to the backend over HTTPS JSON REST and a Socket.IO WebSocket. The backend pipeline is: \textit{Middleware} (Helmet, CORS, rate limiter, JWT, RBAC, Zod) $\rightarrow$ \textit{Controllers} $\rightarrow$ \textit{Services} $\rightarrow$ \textit{Mongoose Models}.
+
+\section{High-Level Architecture}
+Figure~\ref{fig:arch} shows the overall architecture.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.4cm and 2.2cm,
+        box/.style={draw, rounded corners, minimum width=3.4cm, minimum height=1.1cm, align=center, font=\small},
+        arrow/.style={-{Stealth[scale=1.1]}, thick}
+    ]
+        \node[box, fill=blue!6] (client) {React 18 SPA\\(Vite, Tailwind, Query)};
+        \node[box, fill=green!6, right=of client] (api) {Express REST API\\(Auth, RBAC, Zod)};
+        \node[box, fill=orange!8, above right=0.6cm and 1.8cm of api] (db) {MongoDB Atlas\\(Mongoose ODM)};
+        \node[box, fill=purple!6, below right=0.6cm and 1.8cm of api] (jobs) {Background Jobs\\\& Nodemailer};
+        \node[box, fill=yellow!10, below=1.2cm of api] (ws) {Socket.IO Server\\(User \& Role Rooms)};
+
+        \draw[arrow] (client) -- node[above, font=\scriptsize]{HTTPS /api/*} (api);
+        \draw[arrow] (client) |- node[below left, font=\scriptsize]{WebSocket} (ws);
+        \draw[arrow] (api) -- (ws);
+        \draw[arrow] (api) -- (db);
+        \draw[arrow] (api) -- (jobs);
+        \draw[arrow] (jobs) -- (db);
+    \end{tikzpicture}
+    \caption{High-Level System Architecture}
+    \label{fig:arch}
+\end{figure}
+
+\section{Module Interaction}
+When a user submits or updates a case, the request passes through auth, RBAC, and Zod validation, then reaches the \texttt{caseService}. The service saves changes to MongoDB, writes to \texttt{AuditLog} and \texttt{CaseStatusHistory}, emits a Socket.IO event to the right user/role rooms, and triggers \texttt{emailService} if the recipient has notifications on.
+
+\section{Database Schema}
+The MongoDB database has eight main collections:
+\begin{itemize}
+    \item \textbf{User:} e-mail, hashed password, name, role, e-mail preferences, and password-reset token.
+    \item \textbf{Role:} role name (\texttt{student}, \texttt{teacher}, \texttt{hod}, \texttt{admin}) and a list of permissions.
+    \item \textbf{Case:} case code (e.g., \texttt{CSE-2026-00001}), title, description, category, priority, privacy mode, status, escalation fields, and submitter reference.
+    \item \textbf{CaseStatusHistory:} every status change with actor, time, and note (used for the timeline and first-response SLA).
+    \item \textbf{CaseMessage:} two-way messages with sender reference and visibility mask.
+    \item \textbf{CaseEvidence:} file metadata (filename, type, size, path) linked to a case.
+    \item \textbf{AuditLog:} immutable log of sensitive actions with actor, action, target, time, and metadata.
+    \item \textbf{SystemConfig:} global flags like registration toggle, CAPTCHA toggle, escalation toggle, and threshold days.
+\end{itemize}
+
+\section{API Endpoints}
+Table~\ref{tab:api} lists the core REST endpoints.
+
+\begin{table}[H]
+    \centering
+    \caption{Core REST API Endpoints}
+    \label{tab:api}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l X@{}}
+        \toprule
+        \textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\
+        \midrule
+        POST    & \texttt{/api/auth/register}, \texttt{/login} & Register, log in (with CAPTCHA). \\
+        POST    & \texttt{/api/auth/refresh}                   & Refresh JWT access token. \\
+        POST    & \texttt{/api/auth/forgot-password}, \texttt{/reset-password} & Password reset. \\
+        GET/PATCH & \texttt{/api/auth/me/preferences}          & View or change e-mail preferences. \\
+        POST    & \texttt{/api/cases/analyze}                  & Smart assistant: category + duplicate check. \\
+        POST/GET& \texttt{/api/cases}, \texttt{/api/cases/my} & Create or list cases. \\
+        PATCH   & \texttt{/api/cases/:id/status}               & Change case status (validated). \\
+        POST    & \texttt{/api/cases/:id/escalate}             & Escalate a case with a reason. \\
+        POST    & \texttt{/api/cases/:id/reveal-identity}      & Audited identity reveal. \\
+        GET/POST& \texttt{/api/cases/:id/messages}             & Two-way messaging. \\
+        GET     & \texttt{/api/cases/:id/timeline}             & Case timeline. \\
+        POST/GET& \texttt{/api/evidence/:id/evidence}         & Upload or list evidence. \\
+        GET/POST& \texttt{/api/analytics/summary}, \texttt{/report} & SLA summary and manual report. \\
+        GET     & \texttt{/api/audit}, \texttt{/api/audit/export} & View or CSV-export audit logs. \\
+        GET/PATCH & \texttt{/api/admin/users}, \texttt{/config} & User roles and system settings. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Security \& Performance}
+Security is layered. Helmet sets safe HTTP headers. CORS restricts origins. JSON body size is limited to 1~MB. A rate limiter protects auth and submission routes. Passwords are hashed with \texttt{bcryptjs}. Tokens use HS256. Every protected route checks RBAC on the server. For performance, we index common case fields in Mongoose, cache client state with TanStack Query, and push updates through Socket.IO rooms instead of polling.
+
+% ============================================================================
+% CHAPTER 6
+% ============================================================================
+\chapter{Implementation}
+
+\section{Development Environment}
+We used Node.js (ES Modules), React 18 with Vite 6, Tailwind CSS 3, and MongoDB Atlas M0. Locally we ran Express with \texttt{node --watch src/server.js} alongside the Vite dev server. For production, a Dockerfile builds the React client and serves it from Express on port 5000.
+
+\section{Coding Standards \& Version Control}
+Both client and server use ES Modules (\texttt{"type": "module"}). Variables use camelCase, React components and Mongoose models use PascalCase, and all schemas live in \texttt{src/validators/}. Code is managed in Git on GitHub (\url{https://github.com/TanzirulIslam22/CSE-Grievance-System}) with small, focused commits.
+
+\section{Module-Wise Implementation}
+\begin{itemize}
+    \item \textbf{Auth and CAPTCHA (\texttt{authService.js}, \texttt{captchaService.js}):} Checks the institutional e-mail domain, generates stateless math challenges, and issues 15-minute access tokens with 7-day refresh tokens.
+    \item \textbf{Case and Privacy (\texttt{caseService.js}):} Generates case IDs like \texttt{CSE-YYYY-NNNNN}, enforces state rules, and strips submitter info when the privacy mode is \texttt{protected} or \texttt{confidential}.
+    \item \textbf{Smart Assistant (\texttt{caseAnalysisService.js}):} Scores keywords to suggest a category and compares word overlap with recent cases to flag duplicates.
+    \item \textbf{Background Jobs (\texttt{escalationJob.js}, \texttt{reportJob.js}):} Escalate open cases older than \texttt{escalationDays} (default 7), and e-mail a weekly CSV + summary to HoD/Admin every Monday at 09:00.
+    \item \textbf{Frontend SPA (\texttt{cse-grievance-client/src/pages/}):} Pages for Login, Register, Reset Password, Dashboard, Create Case, Case List, Case Detail (timeline, messages, evidence), Analytics, Audit Log, Users, Settings, and About.
+\end{itemize}
+
+\subsection*{Module Ownership}
+Git history shows the growth of the codebase:
+\begin{itemize}
+    \item \texttt{32431f2} — Phases 1--3: MVP, RBAC, evidence, audit, confidential mode, CAPTCHA, analytics, real-time (Tanzirul Islam).
+    \item \texttt{c1c6c7a} — Phase 4: Password reset, smart assistant, CSV exports (Tanzirul Islam).
+    \item \texttt{de33871} — Phase 5: Escalation, timeline, footer (Tanzirul Islam).
+    \item \texttt{cb178f4} — Phase 6: E-mail preferences, SLA, weekly report (Tanzirul Islam).
+    \item \texttt{94d02b4}, \texttt{11c80e2} — Dockerfile and Railway deployment fixes (Tanzirul Islam).
+\end{itemize}
+\textit{[TODO: Add Md. Abdullah Ash Shafi's module and commit/PR references.]}
+
+\section{Integration Workflow}
+Backend services connect to the React frontend through Axios clients in \texttt{src/api/*.js} and \texttt{RealtimeContext.jsx}. When the backend emits a Socket.IO event (\texttt{case:created}, \texttt{case:updated}, \texttt{case:message}, \texttt{case:escalated}), the frontend invalidates the matching TanStack Query key. Dashboards and timelines refresh without a page reload.
+
+\section{Performance \& Security Techniques}
+Vite bundles and minifies static assets. JSON responses are protected by compression and body limits. Sensitive actions—like revealing a confidential identity or exporting audit logs—are double-gated by RBAC permissions and written to \texttt{AuditLog}.
+
+% ============================================================================
+% CHAPTER 7
+% ============================================================================
+\chapter{Testing, Results \& Evaluation}
+
+\section{Testing Strategy}
+Each phase (1--6) was tested with end-to-end API checks against a live MongoDB Atlas instance, plus manual browser walkthroughs, as recorded in \texttt{BUILD-LOG.md}. \textit{Note: Although Jest is listed in \texttt{package.json}, automated unit tests are not yet committed. Testing relies on live integration and UI checks.}
+
+\section{Test Cases}
+Table~\ref{tab:testcases} summarizes the main test scenarios.
+
+\begin{table}[H]
+    \centering
+    \caption{Core Functional Test Cases}
+    \label{tab:testcases}
+    \small
+    \begin{tabularx}{\textwidth}{@{}l l X X c@{}}
+        \toprule
+        \textbf{ID} & \textbf{Module} & \textbf{Scenario} & \textbf{Expected} & \textbf{Status} \\
+        \midrule
+        TC-01 & Auth     & Register with non-RUET e-mail & Rejected with validation error & Pass \\
+        TC-02 & Privacy  & HoD views a confidential case & Submitter field is hidden & Pass \\
+        TC-03 & Audit    & HoD reveals confidential identity & Identity shown; logged in AuditLog & Pass \\
+        TC-04 & Workflow & Invalid jump, e.g.\ open $\rightarrow$ closed & Rejected by state validator & Pass \\
+        TC-05 & Assistant& Draft matches an existing case & Category suggested \& duplicate warning shown & Pass \\
+        TC-06 & Escalate & Escalate an overdue case & Status escalated; timeline and notification updated & Pass \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Performance Evaluation}
+The production Vite bundle is roughly \textbf{416~KB} of JavaScript and \textbf{22~KB} of CSS, as recorded in \texttt{PROJECT-REPORT.md}. Serving both the frontend and API from the same container removes CORS preflight traffic. \textit{[TODO: Add measured API latency if you run a timing test.]}
+
+\section{Comparison with Baseline}
+Compared to the paper and e-mail baseline, this system removes status-check friction, forces structured categories, and computes SLA numbers (average first-response hours and resolution days) that were previously invisible.
+
+\section{Screenshots}
+Here are the screenshots from the running application.
+
+% Screenshot 1: Login
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth,height=8cm,keepaspectratio]{ss_login.png}
+    \caption{Login Page with Math CAPTCHA}
+    \label{fig:ss_login}
+\end{figure}
+
+% Screenshot 2: Dashboard
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth,height=8cm,keepaspectratio]{ss_dashboard.png}
+    \caption{User / HoD Dashboard}
+    \label{fig:ss_dashboard}
+\end{figure}
+
+% Screenshot 3: Create Case
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth,height=8cm,keepaspectratio]{ss_create_case.png}
+    \caption{Submit Grievance with Smart Assistant}
+    \label{fig:ss_create}
+\end{figure}
+
+% Screenshot 4: Case Detail
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth,height=8cm,keepaspectratio]{ss_case_detail.png}
+    \caption{Case Detail with Timeline and Messaging}
+    \label{fig:ss_detail}
+\end{figure}
+
+% Screenshot 5: Analytics
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth,height=8cm,keepaspectratio]{ss_analytics.png}
+    \caption{Analytics \& SLA Dashboard}
+    \label{fig:ss_analytics}
+\end{figure}
+
+% Screenshot 6: Audit
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth,height=8cm,keepaspectratio]{ss_audit.png}
+    \caption{Admin Console / Audit Log Viewer}
+    \label{fig:ss_audit}
+\end{figure}
+
+% ============================================================================
+% CHAPTER 8
+% ============================================================================
+\chapter{Discussion \& Analysis}
+
+\section{Findings}
+Building and testing the system showed that combining RBAC with service-layer masking works well for trust. Real-time Socket.IO room notifications also make two-way communication feel instant, without exposing personal contact details.
+
+\section{Strengths}
+\begin{itemize}
+    \item Strong privacy-by-design with three tiers and an audited reveal action.
+    \item Full accountability through an immutable, CSV-exportable audit trail.
+    \item Zero licensing cost on MongoDB Atlas Free Tier and a containerized Node.js server.
+    \item Built-in SLA analytics, auto-escalation, and weekly reports.
+\end{itemize}
+
+\section{Limitations}
+\begin{itemize}
+    \item Evidence files are on local server disk, which is temporary on free PaaS containers.
+    \item Without SMTP credentials in \texttt{.env}, e-mail notifications print to the console.
+    \item The category suggestion is keyword-based, not a trained ML model.
+\end{itemize}
+
+\section{Future Work}
+\begin{itemize}
+    \item Use cloud object storage (S3 or Cloudflare R2) for persistent evidence.
+    \item Add institutional SMTP for real e-mail delivery.
+    \item Upgrade the \texttt{/api/cases/analyze} service to use NLP or embedding models.
+    \item Extend the platform to multiple RUET departments with isolated HoD scopes.
+\end{itemize}
+
+\section{Design Reflection}
+Keeping everything in one container (Express serving the Vite build) simplified config and avoided CORS issues. Keeping the smart assistant heuristic-based keeps the system fast, predictable, and free of external API costs.
+
+% ============================================================================
+% CHAPTER 9
+% ============================================================================
+\chapter{Life-long Learning Impact}
+
+\section{Technical Skills}
+This project gave us hands-on experience with RBAC, secure JWT refresh-token flows, layered Express backends, and real-time WebSocket state alongside React Query caching.
+
+\section{New Tools}
+We learned how to containerize a full-stack JavaScript app with Docker, deploy it to Railway, manage cloud NoSQL schemas and aggregation pipelines on MongoDB Atlas, and enforce strict runtime checks with Zod.
+
+\section{Long-term Growth}
+The patterns we practiced—auditable workflows, privacy-preserving access, scheduled background jobs, and containerized deployment—carry over directly to enterprise software engineering and future projects.
+
+% ============================================================================
+% CHAPTER 10
+% ============================================================================
+\chapter{Conclusion}
+
+\section{Summary}
+The CSE Grievance System turns the departmental complaint process into a secure, transparent, and measurable web platform. It supports institutional auth, three privacy tiers, evidence uploads, two-way messaging, manual and automatic escalation, SLA analytics, and weekly reports.
+
+\section{Objectives Achieved}
+All five objectives from Chapter~1 were met. Complainants have a private and trackable channel. The HoD and admins have a full management and analytics dashboard. Every sensitive action is recorded in an exportable audit log.
+
+\section{Final Remarks}
+With its zero-cost open-source stack, containerized deployment, and privacy-first design, the CSE Grievance System is a practical foundation the Department of CSE, RUET can adopt and extend for transparent academic governance.
+
+% ============================================================================
+% REFERENCES & APPENDICES
+% ============================================================================
+\begin{thebibliography}{9}
+    \bibitem{react} Meta Open Source, ``React Documentation,'' \url{https://react.dev/}, 2026.
+    \bibitem{express} OpenJS Foundation, ``Express.js Web Framework,'' \url{https://expressjs.com/}, 2026.
+    \bibitem{mongodb} MongoDB Inc., ``MongoDB Atlas \& Mongoose ODM Documentation,'' \url{https://www.mongodb.com/docs/}, 2026.
+    \bibitem{socketio} Socket.IO, ``Socket.IO Real-Time Engine Documentation,'' \url{https://socket.io/docs/}, 2026.
+\end{thebibliography}
+
+\appendix
+\chapter{Project Links \& Demo Credentials}
+\begin{itemize}
+    \item \textbf{Source Repository:} \url{https://github.com/TanzirulIslam22/CSE-Grievance-System}
+    \item \textbf{Live Deployment:} \url{https://cse-grievance-production.up.railway.app}
+    \item \textbf{Demo Accounts} (Password: \texttt{password123} for all seeded accounts):
+    \begin{itemize}
+        \item Student: \texttt{2203054@student.ruet.ac.bd}, \texttt{2203060@student.cse.ruet.ac.bd}
+        \item Teacher: \texttt{xyz@cse.ruet.ac.bd}
+        \item HoD: \texttt{hod@cse.ruet.ac.bd}
+        \item Admin: \texttt{admin@cse.ruet.ac.bd}
+    \end{itemize}
+\end{itemize}
+
+\end{document}
