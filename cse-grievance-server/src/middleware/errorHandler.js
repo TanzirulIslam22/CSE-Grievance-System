@@ -3,7 +3,7 @@ export function errorHandler(err, _req, res, _next) {
 
   const statusCode = err.statusCode || 500;
   const message =
-    process.env.NODE_ENV === "production"
+    statusCode >= 500 && process.env.NODE_ENV === "production"
       ? "Internal server error"
       : err.message;
 

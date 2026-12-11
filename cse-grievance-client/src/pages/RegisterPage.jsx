@@ -37,7 +37,7 @@ export function RegisterPage() {
     setIsSubmitting(true);
     try {
       const { confirmPassword, ...payload } = form;
-      await register({ ...payload, captcha });
+      await register({ ...payload, ...(captcha || {}) });
       navigate("/dashboard");
     } catch (err) {
       setError(err.response?.data?.error || "Registration failed");

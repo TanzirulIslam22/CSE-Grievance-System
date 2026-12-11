@@ -57,15 +57,7 @@ export function AboutPage() {
             <span className="text-lg font-semibold text-primary-800">CSE Grievance System</span>
           </div>
           <div className="flex items-center gap-4">
-            <a
-              href={LIVE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 text-sm text-primary-600 hover:text-primary-700"
-            >
-              <ExternalLink className="h-4 w-4" /> Live app
-            </a>
-            <Link to="/login" className="text-sm text-surface-600 hover:text-surface-900">
+            <Link to="/login" className="text-sm font-medium text-primary-600 hover:text-primary-700">
               Sign in
             </Link>
           </div>

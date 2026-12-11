@@ -217,7 +217,8 @@ export async function resetPassword(token, newPassword) {
 }
 
 async function assertCaptchaValid(captcha, required) {
-  const enabled = config.captcha.enabled !== false;
+  const enabled =
+    process.env.CAPTCHA_ENABLED !== "false" && (await getConfig("captchaEnabled")) !== false;
   if (!enabled) return;
   const ok = verifyCaptcha(captcha.captchaToken, captcha.captchaAnswer);
   if (!ok) {

@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { loginUser, registerUser, getMe } from "../api/auth.js";
 
 const AuthContext = createContext(null);
@@ -25,6 +26,7 @@ function saveState(state) {
 }
 
 export function AuthProvider({ children }) {
+  const queryClient = useQueryClient();
   const [authState, setAuthState] = useState(loadState);
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -50,23 +52,26 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (email, password, extra = {}) => {
     const result = await loginUser(email, password, extra);
+    queryClient.clear();
     setAuthState(result);
     setUser(result.user);
     saveState(result);
-  }, []);
+  }, [queryClient]);
 
   const register = useCallback(async (payload) => {
     const result = await registerUser(payload);
+    queryClient.clear();
     setAuthState(result);
     setUser(result.user);
     saveState(result);
-  }, []);
+  }, [queryClient]);
 
   const logout = useCallback(() => {
+    queryClient.clear();
     setAuthState(null);
     setUser(null);
     saveState(null);
-  }, []);
+  }, [queryClient]);
 
   return (
     <AuthContext.Provider

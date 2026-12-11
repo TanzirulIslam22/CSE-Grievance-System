@@ -11,7 +11,7 @@ const router = Router();
 
 router.use(authenticate, loadUser);
 
-router.post("/analyze", submissionLimiter, validate(analyzeCaseSchema), caseController.analyzeCaseRequest);
+router.post("/analyze", validate(analyzeCaseSchema), caseController.analyzeCaseRequest);
 router.post("/", submissionLimiter, requirePermission(PERMISSIONS.CASE_CREATE), validate(createCaseSchema), caseController.createCase);
 router.get("/", requirePermission(PERMISSIONS.CASE_READ_OWN, PERMISSIONS.CASE_READ_ALL), validate(caseQuerySchema), caseController.getCases);
 router.get("/export", requirePermission(PERMISSIONS.CASE_READ_ALL), caseController.exportCasesCsv);
